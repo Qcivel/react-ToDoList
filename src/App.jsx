@@ -5,20 +5,23 @@ import heroImg from './assets/hero.png'
 import './App.css'
 
 function App() {
-  const date = new Date();
+  const DATE = new Date();
   return <>
     <h1>Ma ToDoList</h1>
-    <h2>Liste créer le : {date.toLocaleDateString()}</h2>
-    <Todo/>
+    <h2>Liste créer le : {DATE.toLocaleDateString()}</h2>
+    <ul>
+        <Todo todo={"Apprendre les bases de React"} date={"04-05-2026"}/>
+        <Todo todo={"Comprendre React"} date={"05-05-2026"}/>
+        <Todo todo={"Devenir Pro avec React"} date={"06-05-2026"}/>
+    </ul>
   </>
   
 }
 
-function Todo() {
-    return <ul>
-        <li>Créer un projet React</li>
-        <li>Créer une liste</li>
-    </ul>
+function Todo({todo, date}) {
+    return <li>{todo} fait le : {date}</li>
+        
+    
     
 }
 
