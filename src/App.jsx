@@ -11,6 +11,13 @@ const TODO = [
 ]
 
 function App() {
+  function handleSubmit(event){
+    event.preventDefault()
+    const INPUTS = document.querySelectorAll("input[type=text]")
+    const TAB = Array.from(INPUTS)
+    const MAPINPUTS = TAB.map(element=>element.value)
+    console.log(MAPINPUTS)
+  }
   const DATE = new Date();
   const LISTE_TODO = [];
   TODO.forEach((element,index) => {
@@ -22,21 +29,38 @@ function App() {
     <ul>
         {LISTE_TODO}
     </ul>
+    <Form onSubmit={event=>handleSubmit(event)}/>
   </>
-  
 }
 
-function Todo({todo, date, checked}) {
+function Todo({todo, date, checked, onClick}) {
+  function handleClick(todo){
+    alert(todo)
+  }
   if(checked){
-    return <li className='green'>{todo} fait le : {date} <input type="checkbox" defaultChecked /></li> 
+    return <li onClick={()=>handleClick(todo)} className='green'>{todo} fait le : {date} <input type="checkbox" defaultChecked /></li> 
   }
   return <li className='red'>{todo} fait le : {date}</li>
 }
 
 function TodoTernaire({todo, date, checked}) {
   return checked ? (
-  <li className='green'>{todo} fait le : {date} <input type="checkbox" defaultChecked/> </li>): (
-   <li  className='red'>{todo} fait le : {date}</li>);
+    <li className='green'>{todo} fait le : {date} <input type="checkbox" defaultChecked/> </li>): (
+    <li  className='red'>{todo} fait le : {date}</li>);
+}
+
+// Composant Form
+function Form({onSubmit}){
+  function handleChange(event){
+    console.log(event.target.value)
+  }
+  return <>
+    <form action="" onSubmit={onSubmit}>
+      <input onChange={(event)=>handleChange(event)} type="text" placeholder='La ToDo' />
+      <input onChange={(event)=>handleChange(event)} type="text" placeholder='La Date' />
+      <input  type="submit" />
+    </form>
+  </>
 }
 
 export default App
